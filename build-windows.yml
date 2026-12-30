@@ -1,0 +1,21 @@
+name: Windows-EXE bauen
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - run: npm install
+      - run: npm run build:win
+      - uses: actions/upload-artifact@v6
+        with:
+          name: Rubbellos-Tycoon-Windows
+          path: dist/*.exe
+          if-no-files-found: error

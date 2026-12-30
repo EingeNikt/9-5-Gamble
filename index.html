@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!--CSP--><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'none'">
+<title>Rubbellos-Tycoon</title>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="overhaul.css">
+</head>
+<body>
+<canvas id="table" aria-hidden="true"></canvas>
+<div id="lamp"></div>
+<div id="app">
+  <header>
+    <div class="brand">Rubbellos<b>-Tycoon</b></div>
+    <div class="wallet" id="wallet"><small>Kontostand</small><strong id="money">100 €</strong></div>
+    <button class="iconbtn" id="toWork">Küche</button>
+    <button class="iconbtn" id="sound" aria-pressed="true">Ton an</button>
+    <button class="iconbtn" id="toggleSide">Statistik</button>
+    <button class="iconbtn" id="settings">Optionen</button>
+  </header>
+  <main>
+    <section id="stage" aria-label="Spieltisch">
+      <div id="holder"></div>
+      <div id="actions"></div>
+    </section>
+    <aside id="side">
+      <button class="ghost" id="closeSide">Schließen</button>
+      <h2>Statistik</h2>
+      <div class="tabs2" id="statTabs"></div>
+      <div id="panel"></div>
+      <button class="ghost" id="reset">Spielstand löschen</button>
+    </aside>
+  </main>
+  <div id="shop"><div id="tabs" aria-label="Themen"></div><nav id="dock" aria-label="Rubbellose"></nav></div>
+</div>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div id="coin" hidden>€</div>
+<div id="banner" role="status" hidden></div>
+<div id="kitchen" hidden></div>
+<div id="door" aria-hidden="true"></div>
+<dialog id="dlg"></dialog>
+<script src="js/art.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/game.js"></script>
+<script src="js/extras.js"></script>
+<script src="js/cooking.js"></script>
+</body>
+</html>

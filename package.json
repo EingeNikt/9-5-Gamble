@@ -1,0 +1,29 @@
+{
+  "name": "rubbellos-tycoon",
+  "productName": "Rubbellos-Tycoon",
+  "version": "2.0.0",
+  "description": "Rubbellos-Tycoon mit Cooking-Simulator",
+  "author": "Rubbellos-Tycoon",
+  "private": true,
+  "license": "UNLICENSED",
+  "main": "electron/main.js",
+  "scripts": {
+    "start": "electron .",
+    "build:win": "electron-builder --win --x64 --publish never",
+    "build:browser": "node tools/build-browser.js"
+  },
+  "devDependencies": {
+    "electron": "45.8.2",
+    "electron-builder": "26.18.1"
+  },
+  "build": {
+    "appId": "de.rubbellostycoon.spiel",
+    "productName": "Rubbellos-Tycoon",
+    "directories": { "output": "dist", "buildResources": "build" },
+    "files": ["app/**/*", "electron/**/*", "package.json"],
+    "electronLanguages": ["de", "en-US"],
+    "win": { "icon": "build/icon.ico", "target": ["portable", "nsis"] },
+    "portable": { "artifactName": "Rubbellos-Tycoon-${version}-portable.exe" },
+    "nsis": { "artifactName": "Rubbellos-Tycoon-${version}-Setup.exe", "oneClick": false, "allowToChangeInstallationDirectory": true, "deleteAppDataOnUninstall": false }
+  }
+}
